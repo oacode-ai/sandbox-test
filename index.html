@@ -56,17 +56,17 @@
         <h2 id="display">Display</h2>
         <ul class="group">
           <li>
-            <label class="row">
+            <div class="row stacked">
               <span>
-                <span class="label">Appearance</span>
-                <span class="hint">System follows your device's light or dark mode</span>
+                <span class="label" id="appearance-label">Appearance</span>
+                <span class="hint" id="appearance-hint">System follows your device's light or dark mode</span>
               </span>
-              <select data-setting="appearance">
-                <option value="system">System</option>
-                <option value="light">Light</option>
-                <option value="dark">Dark</option>
-              </select>
-            </label>
+              <div class="segmented" role="radiogroup" aria-labelledby="appearance-label" aria-describedby="appearance-hint">
+                <label><input type="radio" name="appearance" value="system" data-setting="appearance" /><span>System</span></label>
+                <label><input type="radio" name="appearance" value="light" data-setting="appearance" /><span>Light</span></label>
+                <label><input type="radio" name="appearance" value="dark" data-setting="appearance" /><span>Dark</span></label>
+              </div>
+            </div>
           </li>
         </ul>
       </section>
