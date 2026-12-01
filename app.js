@@ -7,14 +7,17 @@ const applyTheme = () => {
 };
 applyTheme();
 
-// Every control on the page names its setting in data-setting: switches are checkboxes, the rest hold a value.
+// Every control on the page names its setting in data-setting: switches are checkboxes,
+// segmented controls are radio buttons sharing one setting, and the rest hold a value.
 for (const input of document.querySelectorAll("[data-setting]")) {
   const key = input.dataset.setting;
-  const isSwitch = input.type === "checkbox";
-  if (isSwitch) input.checked = settings[key];
+  const type = input.type;
+  if (type === "checkbox") input.checked = settings[key];
+  else if (type === "radio") input.checked = input.value === settings[key];
   else input.value = settings[key];
   input.addEventListener("change", () => {
-    settings = set(settings, key, isSwitch ? input.checked : input.value);
+    if (type === "radio" && !input.checked) return;
+    settings = set(settings, key, type === "checkbox" ? input.checked : input.value);
     save(window.localStorage, settings);
     applyTheme();
   });
