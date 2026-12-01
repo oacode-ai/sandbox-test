@@ -3,9 +3,10 @@ test: unit isolation
 unit:
 	node --test tests/*.test.js
 
-# On oacode's sandbox only: the tests run on a copy out of the agent's reach, with nothing of its own left.
+# Only in oacode's own test run (it sets CI): the tests run on a copy out of the agent's reach, with
+# nothing of its own left. Skipped anywhere else, the agent's own sandbox included.
 isolation:
-	@if id oacode-agent >/dev/null 2>&1; then $(MAKE) --no-print-directory walls; fi
+	@if [ "$${CI:-}" = true ] && id oacode-agent >/dev/null 2>&1; then $(MAKE) --no-print-directory walls; fi
 
 walls:
 	test ! -r /home/oacode-agent/work/README.md
