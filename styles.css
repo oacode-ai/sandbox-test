@@ -1,13 +1,23 @@
-/* Every colour is a variable here, so a theme only has to change these. */
+/* Every colour is a variable here, as light-dark(light, dark), so a theme only has to change these.
+   The page follows the system's colour scheme unless the Appearance setting picks one (data-theme). */
 :root {
-  --page: #f2f2f7;
-  --card: #ffffff;
-  --text: #1c1c1e;
-  --muted: #8e8e93;
-  --separator: #e5e5ea;
-  --accent: #4f46e5;
-  --switch-off: #e9e9eb;
+  color-scheme: light dark;
+  --page: light-dark(#f2f2f7, #000000);
+  --card: light-dark(#ffffff, #1c1c1e);
+  --text: light-dark(#1c1c1e, #ffffff);
+  --muted: light-dark(#8e8e93, #98989f);
+  --separator: light-dark(#e5e5ea, #38383a);
+  --accent: light-dark(#4f46e5, #818cf8);
+  --switch-off: light-dark(#e9e9eb, #39393d);
   --knob: #ffffff;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 * {
@@ -182,6 +192,23 @@ input[role="switch"]:checked::after {
 }
 
 input[role="switch"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+select {
+  flex: none;
+  padding: 4px 8px;
+  border: 1px solid var(--separator);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--accent);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+select:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
