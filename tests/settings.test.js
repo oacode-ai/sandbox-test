@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { DEFAULTS, STORAGE_KEY, load, save, set } from "../settings.js";
+import { CHOICES, DEFAULTS, STORAGE_KEY, load, save, set } from "../settings.js";
 
 // A stand-in for window.localStorage.
 const memoryStorage = (initial = {}) => {
@@ -26,4 +26,21 @@ test("unreadable or mistyped saved values fall back to their defaults", () => {
 test("unknown settings and wrong types are refused", () => {
   assert.throws(() => set(DEFAULTS, "nope", true), /Unknown setting/);
   assert.throws(() => set(DEFAULTS, "autoSave", "yes"), /Wrong type/);
+});
+
+test("appearance follows the system by default", () => {
+  assert.equal(load(memoryStorage()).appearance, "system");
+});
+
+test("a chosen appearance comes back after a reload", () => {
+  const storage = memoryStorage();
+  save(storage, set(load(storage), "appearance", "dark"));
+  assert.equal(load(storage).appearance, "dark");
+});
+
+test("appearance only takes one of its choices", () => {
+  assert.deepEqual(CHOICES.appearance, ["system", "light", "dark"]);
+  assert.throws(() => set(DEFAULTS, "appearance", "sepia"), /Not a choice/);
+  assert.throws(() => set(DEFAULTS, "appearance", true), /Wrong type/);
+  assert.equal(load(memoryStorage({ [STORAGE_KEY]: JSON.stringify({ appearance: "sepia" }) })).appearance, "system");
 });
