@@ -27,3 +27,10 @@ test("unknown settings and wrong types are refused", () => {
   assert.throws(() => set(DEFAULTS, "nope", true), /Unknown setting/);
   assert.throws(() => set(DEFAULTS, "autoSave", "yes"), /Wrong type/);
 });
+
+test("appearance follows the system by default and only accepts known choices", () => {
+  assert.equal(DEFAULTS.appearance, "system");
+  assert.equal(set(DEFAULTS, "appearance", "dark").appearance, "dark");
+  assert.throws(() => set(DEFAULTS, "appearance", "purple"), /Wrong type/);
+  assert.equal(load(memoryStorage({ [STORAGE_KEY]: JSON.stringify({ appearance: "purple" }) })).appearance, "system");
+});
