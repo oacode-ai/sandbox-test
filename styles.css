@@ -174,18 +174,53 @@ h2 {
   font-size: 22px;
 }
 
-/* A choice among a few values, as a native select so keyboards and screen readers get it for free. */
-select[data-setting] {
-  flex: none;
-  padding: 4px 0;
-  border: 0;
-  background: transparent;
-  color: var(--accent);
-  font: inherit;
+/* A row whose control sits under its label, full width. */
+.choice {
+  display: grid;
+  gap: 12px;
+}
+
+/* A segmented control: three radio buttons, shown as segments. The radios stay focusable and announced. */
+.segments {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--switch-off);
+}
+
+.segments label {
+  position: relative;
+}
+
+.segments input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
   cursor: pointer;
 }
 
-select[data-setting]:focus-visible {
+.segments span {
+  display: block;
+  padding: 6px 0;
+  border-radius: 7px;
+  color: var(--text);
+  font-size: 15px;
+  text-align: center;
+}
+
+.segments label:has(input:checked) span {
+  background: var(--card);
+  color: var(--accent);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.15);
+}
+
+.segments input:focus-visible + span {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }

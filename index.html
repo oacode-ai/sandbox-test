@@ -29,17 +29,17 @@
         <h2 id="appearance">Appearance</h2>
         <ul class="group">
           <li>
-            <label class="row">
+            <div class="row choice" role="radiogroup" aria-labelledby="dark-mode">
               <span>
-                <span class="label">Dark mode</span>
+                <span class="label" id="dark-mode">Dark mode</span>
                 <span class="hint">System follows your device setting</span>
               </span>
-              <select data-setting="darkMode">
-                <option value="system">System</option>
-                <option value="light">Light</option>
-                <option value="dark">Dark</option>
-              </select>
-            </label>
+              <div class="segments">
+                <label><input type="radio" name="darkMode" value="light" data-setting="darkMode" /><span>Light</span></label>
+                <label><input type="radio" name="darkMode" value="dark" data-setting="darkMode" /><span>Dark</span></label>
+                <label><input type="radio" name="darkMode" value="system" data-setting="darkMode" /><span>System</span></label>
+              </div>
+            </div>
           </li>
         </ul>
       </section>
