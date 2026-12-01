@@ -10,6 +10,7 @@
   --switch-off: #e9e9eb;
   --knob: #ffffff;
   --avatar-from: #818cf8;
+  --segment-selected: #ffffff;
 }
 
 /* The dark palette, chosen by the Appearance setting (or by the system when it is "system"). */
@@ -24,6 +25,7 @@
   --switch-off: #39393d;
   --knob: #ffffff;
   --avatar-from: #4f46e5;
+  --segment-selected: #636366;
 }
 
 * {
@@ -162,16 +164,57 @@ h2 {
   font-size: 22px;
 }
 
-select {
-  font: inherit;
-  color: var(--accent);
-  background: transparent;
+/* A segmented control: radio buttons laid out as one track. The radios are visually hidden but still
+   focusable, so the focus ring is drawn on their segment. */
+.card {
+  margin: 0;
   border: 0;
-  padding: 4px;
+  padding: 12px;
+  min-width: 0;
+  border-radius: 14px;
+  background: var(--card);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.segments {
+  display: flex;
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--switch-off);
+}
+
+.segment {
+  position: relative;
+  flex: 1;
+  padding: 6px 0;
+  border-radius: 7px;
+  text-align: center;
+  font-size: 15px;
   cursor: pointer;
 }
 
-select:focus-visible {
+.segment input {
+  position: absolute;
+  opacity: 0;
+  margin: 0;
+  pointer-events: none;
+}
+
+.segment:has(input:checked) {
+  background: var(--segment-selected);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.15);
+  font-weight: 600;
+}
+
+.segment:has(input:focus-visible) {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }

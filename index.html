@@ -27,18 +27,23 @@
 
       <section aria-labelledby="appearance">
         <h2 id="appearance">Appearance</h2>
-        <ul class="group">
-          <li>
-            <label class="row">
-              <span class="label">Appearance</span>
-              <select data-setting="appearance">
-                <option value="system">System</option>
-                <option value="light">Light</option>
-                <option value="dark">Dark</option>
-              </select>
+        <fieldset class="card segmented">
+          <legend class="sr-only">Appearance</legend>
+          <div class="segments">
+            <label class="segment">
+              <input type="radio" name="appearance" value="system" data-setting="appearance" />
+              <span>System</span>
             </label>
-          </li>
-        </ul>
+            <label class="segment">
+              <input type="radio" name="appearance" value="light" data-setting="appearance" />
+              <span>Light</span>
+            </label>
+            <label class="segment">
+              <input type="radio" name="appearance" value="dark" data-setting="appearance" />
+              <span>Dark</span>
+            </label>
+          </div>
+        </fieldset>
       </section>
 
       <section aria-labelledby="notifications">

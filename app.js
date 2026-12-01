@@ -8,14 +8,16 @@ function applyAppearance() {
   document.documentElement.dataset.appearance = resolveAppearance(settings.appearance, systemPrefersDark.matches);
 }
 
-// Every control on the page names its setting in data-setting: switches are checkboxes, the appearance is a select.
+// Every control on the page names its setting in data-setting. Switches are checkboxes; the appearance
+// is a group of radio buttons, one per choice, and each radio's value is the setting's value.
 for (const control of document.querySelectorAll("[data-setting]")) {
   const key = control.dataset.setting;
-  const isSwitch = control.type === "checkbox";
-  if (isSwitch) control.checked = settings[key];
-  else control.value = settings[key];
+  const isRadio = control.type === "radio";
+  if (isRadio) control.checked = settings[key] === control.value;
+  else control.checked = settings[key];
   control.addEventListener("change", () => {
-    settings = set(settings, key, isSwitch ? control.checked : control.value);
+    if (isRadio && !control.checked) return;
+    settings = set(settings, key, isRadio ? control.value : control.checked);
     save(window.localStorage, settings);
     applyAppearance();
   });
