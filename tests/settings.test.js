@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { DEFAULTS, STORAGE_KEY, load, save, set } from "../settings.js";
+import { CHOICES, DEFAULTS, STORAGE_KEY, load, save, set } from "../settings.js";
 
 // A stand-in for window.localStorage.
 const memoryStorage = (initial = {}) => {
@@ -26,4 +26,16 @@ test("unreadable or mistyped saved values fall back to their defaults", () => {
 test("unknown settings and wrong types are refused", () => {
   assert.throws(() => set(DEFAULTS, "nope", true), /Unknown setting/);
   assert.throws(() => set(DEFAULTS, "autoSave", "yes"), /Wrong type/);
+});
+
+test("dark mode follows the system until it is changed", () => {
+  assert.equal(load(memoryStorage()).darkMode, "system");
+});
+
+test("dark mode takes only its listed values", () => {
+  for (const value of CHOICES.darkMode) {
+    assert.equal(set(DEFAULTS, "darkMode", value).darkMode, value);
+  }
+  assert.throws(() => set(DEFAULTS, "darkMode", "blue"), /Invalid value/);
+  assert.equal(load(memoryStorage({ [STORAGE_KEY]: JSON.stringify({ darkMode: "blue" }) })).darkMode, "system");
 });
