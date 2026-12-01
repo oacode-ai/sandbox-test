@@ -1,5 +1,6 @@
 /* Every colour is a variable here, so a theme only has to change these. */
 :root {
+  color-scheme: light;
   --page: #f2f2f7;
   --card: #ffffff;
   --text: #1c1c1e;
@@ -8,6 +9,21 @@
   --accent: #4f46e5;
   --switch-off: #e9e9eb;
   --knob: #ffffff;
+  --avatar-from: #818cf8;
+}
+
+/* The dark palette, chosen by the Appearance setting (or by the system when it is "system"). */
+:root[data-appearance="dark"] {
+  color-scheme: dark;
+  --page: #000000;
+  --card: #1c1c1e;
+  --text: #ffffff;
+  --muted: #8e8e93;
+  --separator: #38383a;
+  --accent: #818cf8;
+  --switch-off: #39393d;
+  --knob: #ffffff;
+  --avatar-from: #4f46e5;
 }
 
 * {
@@ -78,7 +94,7 @@ main {
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #818cf8, var(--accent));
+  background: linear-gradient(135deg, var(--avatar-from), var(--accent));
   color: #ffffff;
   font-weight: 600;
 }
@@ -144,6 +160,20 @@ h2 {
 
 .chevron {
   font-size: 22px;
+}
+
+select {
+  font: inherit;
+  color: var(--accent);
+  background: transparent;
+  border: 0;
+  padding: 4px;
+  cursor: pointer;
+}
+
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 /* An iOS-style switch, still a checkbox underneath for keyboards and screen readers. */
