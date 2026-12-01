@@ -1,4 +1,4 @@
-import { CURRENCY_SYMBOL } from './orbit-config';
+import { CURRENCY_SYMBOL } from './orbit-constants';
 
 // Money is stored as bigint minor units; format with the symbol and two decimals.
 export function formatMoney(minorUnits: bigint): string {
@@ -17,6 +17,9 @@ export function plural(count: number, noun: string): string {
 
 // Bytes as people read them.
 export function formatBytes(bytes: number): string {
+  if (bytes <= 0) {
+    return '0 B';
+  }
   if (bytes < 1024) {
     return `${bytes} B`;
   }
@@ -54,4 +57,19 @@ export function formatTime(date: Date): string {
     minute: '2-digit',
     second: '2-digit',
   });
+}
+
+// A duration in seconds: '1h 05m', '3m 07s' or '42s'.
+export function formatDuration(seconds: number): string {
+  const total = Math.max(0, Math.floor(seconds));
+  const hours = Math.floor(total / 3600);
+  const minutes = Math.floor((total % 3600) / 60);
+  const secs = total % 60;
+  if (hours > 0) {
+    return `${hours}h ${minutes.toString().padStart(2, '0')}m`;
+  }
+  if (minutes > 0) {
+    return `${minutes}m ${secs.toString().padStart(2, '0')}s`;
+  }
+  return `${secs}s`;
 }
