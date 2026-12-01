@@ -27,3 +27,18 @@ test("unknown settings and wrong types are refused", () => {
   assert.throws(() => set(DEFAULTS, "nope", true), /Unknown setting/);
   assert.throws(() => set(DEFAULTS, "autoSave", "yes"), /Wrong type/);
 });
+
+test("the theme follows the system by default", () => {
+  assert.equal(load(memoryStorage()).theme, "system");
+});
+
+test("a chosen theme comes back after a reload", () => {
+  const storage = memoryStorage();
+  save(storage, set(load(storage), "theme", "dark"));
+  assert.equal(load(storage).theme, "dark");
+});
+
+test("a theme outside its choices is refused, and falls back to the default when saved", () => {
+  assert.throws(() => set(DEFAULTS, "theme", "sepia"), /Not a choice/);
+  assert.equal(load(memoryStorage({ [STORAGE_KEY]: JSON.stringify({ theme: "sepia" }) })).theme, "system");
+});
