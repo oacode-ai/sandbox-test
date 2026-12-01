@@ -255,7 +255,7 @@ input[role="switch"]:focus-visible {
 
 .segmented span {
   display: block;
-  padding: 6px 14px;
+  padding: 10px 14px;
   border: 1px solid var(--separator);
   background: var(--card);
   font-size: 15px;
