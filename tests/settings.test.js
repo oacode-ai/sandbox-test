@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { DEFAULTS, STORAGE_KEY, load, save, set } from "../settings.js";
+import { DEFAULTS, STORAGE_KEY, THEMES, load, save, set } from "../settings.js";
 
 // A stand-in for window.localStorage.
 const memoryStorage = (initial = {}) => {
@@ -26,4 +26,12 @@ test("unreadable or mistyped saved values fall back to their defaults", () => {
 test("unknown settings and wrong types are refused", () => {
   assert.throws(() => set(DEFAULTS, "nope", true), /Unknown setting/);
   assert.throws(() => set(DEFAULTS, "autoSave", "yes"), /Wrong type/);
+});
+
+test("the theme follows the system by default and only accepts known themes", () => {
+  assert.equal(load(memoryStorage()).theme, "system");
+  assert.deepEqual([...THEMES], ["system", "light", "dark"]);
+  assert.equal(set(DEFAULTS, "theme", "dark").theme, "dark");
+  assert.throws(() => set(DEFAULTS, "theme", "sepia"), /Wrong type/);
+  assert.equal(load(memoryStorage({ [STORAGE_KEY]: JSON.stringify({ theme: "sepia" }) })).theme, "system");
 });
