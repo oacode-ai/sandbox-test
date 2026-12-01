@@ -27,3 +27,11 @@ test("unknown settings and wrong types are refused", () => {
   assert.throws(() => set(DEFAULTS, "nope", true), /Unknown setting/);
   assert.throws(() => set(DEFAULTS, "autoSave", "yes"), /Wrong type/);
 });
+
+test("the theme follows the system by default and can be overridden", () => {
+  assert.equal(DEFAULTS.theme, "system");
+  const storage = memoryStorage();
+  save(storage, set(load(storage), "theme", "dark"));
+  assert.equal(load(storage).theme, "dark");
+  assert.throws(() => set(DEFAULTS, "theme", true), /Wrong type/);
+});

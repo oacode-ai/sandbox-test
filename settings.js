@@ -9,6 +9,7 @@ export const DEFAULTS = Object.freeze({
   weeklySummary: true,
   spellCheck: true,
   autoSave: true,
+  theme: "system", // "system" follows the OS; "light" and "dark" override it
 });
 
 /** The saved settings, each falling back to its default when missing, of the wrong type, or unreadable. */

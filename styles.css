@@ -10,6 +10,48 @@
   --knob: #ffffff;
 }
 
+/* Dark follows the system unless the theme setting forces light or dark. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page: #000000;
+    --card: #1c1c1e;
+    --text: #f2f2f7;
+    --muted: #8e8e93;
+    --separator: #38383a;
+    --accent: #818cf8;
+    --switch-off: #39393d;
+    --knob: #ffffff;
+  }
+}
+:root[data-theme="dark"] {
+  --page: #000000;
+  --card: #1c1c1e;
+  --text: #f2f2f7;
+  --muted: #8e8e93;
+  --separator: #38383a;
+  --accent: #818cf8;
+  --switch-off: #39393d;
+  --knob: #ffffff;
+}
+:root {
+  color-scheme: light dark;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+.select {
+  font: inherit;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--separator);
+  border-radius: 8px;
+  padding: 4px 8px;
+}
+
 * {
   box-sizing: border-box;
 }

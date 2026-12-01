@@ -11,3 +11,17 @@ for (const input of document.querySelectorAll("input[data-setting]")) {
     save(window.localStorage, settings);
   });
 }
+
+// The theme is a three-way choice, so it's a select rather than a switch.
+const applyTheme = () => {
+  const theme = ["light", "dark"].includes(settings.theme) ? settings.theme : "system";
+  document.documentElement.dataset.theme = theme;
+};
+const themeSelect = document.querySelector("select[data-theme-setting]");
+themeSelect.value = settings.theme;
+applyTheme();
+themeSelect.addEventListener("change", () => {
+  settings = set(settings, "theme", themeSelect.value);
+  save(window.localStorage, settings);
+  applyTheme();
+});
