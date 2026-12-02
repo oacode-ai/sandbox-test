@@ -57,17 +57,15 @@
         <h2 id="appearance">Appearance</h2>
         <ul class="group">
           <li>
-            <label class="row">
-              <span>
-                <span class="label">Theme</span>
-                <span class="hint">System follows your device</span>
+            <fieldset class="row" aria-describedby="theme-hint">
+              <legend class="label">Theme</legend>
+              <span id="theme-hint" class="hint">System follows your device</span>
+              <span class="segmented">
+                <label><input type="radio" name="theme" value="system" data-theme /><span>System</span></label>
+                <label><input type="radio" name="theme" value="light" data-theme /><span>Light</span></label>
+                <label><input type="radio" name="theme" value="dark" data-theme /><span>Dark</span></label>
               </span>
-              <select data-theme>
-                <option value="system">System</option>
-                <option value="light">Light</option>
-                <option value="dark">Dark</option>
-              </select>
-            </label>
+            </fieldset>
           </li>
         </ul>
       </section>
