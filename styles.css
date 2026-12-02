@@ -10,6 +10,32 @@
   --knob: #ffffff;
 }
 
+/* Dark: chosen explicitly, or by the system unless light is chosen. */
+:root[data-theme="dark"] {
+  --page: #000000;
+  --card: #1c1c1e;
+  --text: #f2f2f7;
+  --muted: #98989f;
+  --separator: #38383a;
+  --accent: #818cf8;
+  --switch-off: #39393d;
+  --knob: #ffffff;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+    --page: #000000;
+    --card: #1c1c1e;
+    --text: #f2f2f7;
+    --muted: #98989f;
+    --separator: #38383a;
+    --accent: #818cf8;
+    --switch-off: #39393d;
+    --knob: #ffffff;
+    color-scheme: dark;
+  }
+}
+
 * {
   box-sizing: border-box;
 }
@@ -184,4 +210,13 @@ input[role="switch"]:checked::after {
 input[role="switch"]:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+select {
+  font: inherit;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--separator);
+  border-radius: 8px;
+  padding: 4px 8px;
 }
