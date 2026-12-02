@@ -29,14 +29,14 @@
         <h2 id="appearance">Appearance</h2>
         <ul class="group">
           <li>
-            <label class="row">
-              <span class="label">Theme</span>
-              <select data-setting="appearance">
-                <option value="system">System</option>
-                <option value="light">Light</option>
-                <option value="dark">Dark</option>
-              </select>
-            </label>
+            <div class="row" role="radiogroup" aria-labelledby="theme-label">
+              <span class="label" id="theme-label">Theme</span>
+              <span class="segmented">
+                <label><input type="radio" name="appearance" value="system" data-setting="appearance" /><span>System</span></label>
+                <label><input type="radio" name="appearance" value="light" data-setting="appearance" /><span>Light</span></label>
+                <label><input type="radio" name="appearance" value="dark" data-setting="appearance" /><span>Dark</span></label>
+              </span>
+            </div>
           </li>
         </ul>
       </section>
