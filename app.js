@@ -13,16 +13,14 @@ for (const input of document.querySelectorAll("input[data-setting]")) {
 }
 
 // The theme: "system" leaves the colour scheme to the OS; light and dark force it.
-const themeInputs = document.querySelectorAll("input[data-theme]");
+const theme = document.querySelector("select[data-theme]");
 const applyTheme = () => {
   document.documentElement.dataset.theme = settings.theme;
-  for (const input of themeInputs) input.checked = input.value === settings.theme;
+  theme.value = settings.theme;
 };
 applyTheme();
-for (const input of themeInputs) {
-  input.addEventListener("change", () => {
-    settings = set(settings, "theme", input.value);
-    save(window.localStorage, settings);
-    applyTheme();
-  });
-}
+theme.addEventListener("change", () => {
+  settings = set(settings, "theme", theme.value);
+  save(window.localStorage, settings);
+  applyTheme();
+});
