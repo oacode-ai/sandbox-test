@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Settings · Kite</title>
+    <meta name="color-scheme" content="light dark" />
     <link rel="stylesheet" href="styles.css" />
     <script type="module" src="app.js"></script>
   </head>
@@ -47,6 +48,25 @@
             <label class="row">
               <span class="label">Weekly summary</span>
               <input type="checkbox" role="switch" data-setting="weeklySummary" />
+            </label>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="appearance">
+        <h2 id="appearance">Appearance</h2>
+        <ul class="group">
+          <li>
+            <label class="row">
+              <span>
+                <span class="label">Theme</span>
+                <span class="hint">System follows your device</span>
+              </span>
+              <select data-theme>
+                <option value="system">System</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+              </select>
             </label>
           </li>
         </ul>
