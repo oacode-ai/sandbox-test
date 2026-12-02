@@ -76,18 +76,16 @@
       <section aria-labelledby="appearance">
         <h2 id="appearance">Appearance</h2>
         <ul class="group">
-          <li>
-            <label class="row">
-              <span>
-                <span class="label">Theme</span>
-                <span class="hint">System follows your device</span>
-              </span>
-              <select data-setting="theme">
-                <option value="system">System</option>
-                <option value="light">Light</option>
-                <option value="dark">Dark</option>
-              </select>
-            </label>
+          <li class="row">
+            <span>
+              <span class="label" id="theme-label">Theme</span>
+              <span class="hint">System follows your device</span>
+            </span>
+            <div class="segmented" role="radiogroup" aria-labelledby="theme-label">
+              <label><input type="radio" name="theme" value="system" data-setting="theme" /><span>System</span></label>
+              <label><input type="radio" name="theme" value="light" data-setting="theme" /><span>Light</span></label>
+              <label><input type="radio" name="theme" value="dark" data-setting="theme" /><span>Dark</span></label>
+            </div>
           </li>
         </ul>
       </section>

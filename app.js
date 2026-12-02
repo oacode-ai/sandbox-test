@@ -9,13 +9,14 @@ const applyTheme = () => {
 };
 applyTheme();
 
-// Every control on the page names its setting in data-setting.
+// Every control on the page names its setting in data-setting: switches (checkbox) and choices (radio group).
 for (const input of document.querySelectorAll("[data-setting]")) {
   const key = input.dataset.setting;
   const isSwitch = input.type === "checkbox";
   if (isSwitch) input.checked = settings[key];
-  else input.value = settings[key];
+  else input.checked = input.value === settings[key];
   input.addEventListener("change", () => {
+    if (!isSwitch && !input.checked) return;
     settings = set(settings, key, isSwitch ? input.checked : input.value);
     save(window.localStorage, settings);
     applyTheme();
