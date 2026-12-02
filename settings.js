@@ -3,12 +3,15 @@
 
 export const STORAGE_KEY = "kite.settings";
 
+export const THEMES = Object.freeze(["system", "light", "dark"]);
+
 export const DEFAULTS = Object.freeze({
   pushNotifications: true,
   emailDigest: false,
   weeklySummary: true,
   spellCheck: true,
   autoSave: true,
+  theme: "system", // "system" | "light" | "dark"
 });
 
 /** The saved settings, each falling back to its default when missing, of the wrong type, or unreadable. */
@@ -20,7 +23,7 @@ export function load(storage) {
     saved = {};
   }
   return Object.fromEntries(
-    Object.entries(DEFAULTS).map(([key, fallback]) => [key, typeof saved[key] === typeof fallback ? saved[key] : fallback]),
+    Object.entries(DEFAULTS).map(([key, fallback]) => [key, typeof saved[key] === typeof fallback && (key !== "theme" || THEMES.includes(saved[key])) ? saved[key] : fallback]),
   );
 }
 
@@ -32,5 +35,6 @@ export function save(storage, settings) {
 export function set(settings, key, value) {
   if (!(key in DEFAULTS)) throw new Error(`Unknown setting: ${key}`);
   if (typeof value !== typeof DEFAULTS[key]) throw new Error(`Wrong type for ${key}`);
+  if (key === "theme" && !THEMES.includes(value)) throw new Error(`Unknown theme: ${value}`);
   return { ...settings, [key]: value };
 }
