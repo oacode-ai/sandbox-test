@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Roof estimator · Kite</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="roof.css" />
+    <script type="module" src="roof-app.js"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <a class="back" href="index.html" aria-label="Back to settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        Back
+      </a>
+      <h1>Roof estimator</h1>
+    </header>
+
+    <main>
+      <form aria-label="Roof details">
+        <h2>Building</h2>
+        <ul class="group">
+          <li class="row"><label for="length">Length (m)</label><input id="length" name="length" type="number" min="0.1" step="0.1" value="12" /></li>
+          <li class="row"><label for="width">Width (m)</label><input id="width" name="width" type="number" min="0.1" step="0.1" value="8" /></li>
+          <li class="row"><label for="overhang">Eaves overhang (m)</label><input id="overhang" name="overhang" type="number" min="0" step="0.05" value="0.4" /></li>
+          <li class="row"><label for="pitch">Pitch (°)</label><input id="pitch" name="pitch" type="number" min="0" max="75" step="1" value="30" /></li>
+        </ul>
+
+        <h2>Material</h2>
+        <ul class="group">
+          <li class="row"><label for="waste">Waste (%)</label><input id="waste" name="waste" type="number" min="0" max="50" step="1" value="10" /></li>
+          <li class="row"><label for="price">Price per m²</label><input id="price" name="price" type="number" min="0" step="1" value="35" /></li>
+        </ul>
+      </form>
+
+      <p id="error" class="error" role="alert" hidden>Enter a positive length and width, and a pitch under 80°.</p>
+
+      <section aria-labelledby="result" aria-live="polite">
+        <h2 id="result">Estimate (gable roof)</h2>
+        <ul class="group">
+          <li class="row"><span class="label">Roof area</span><span class="figure" data-out="area"></span></li>
+          <li class="row"><span class="label">Material to order</span><span class="figure" data-out="material"></span></li>
+          <li class="row"><span class="label">Rafter length</span><span class="figure" data-out="rafter"></span></li>
+          <li class="row"><span class="label">Ridge height</span><span class="figure" data-out="ridge"></span></li>
+          <li class="row"><span class="label">Material cost</span><span class="figure" data-out="cost"></span></li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
