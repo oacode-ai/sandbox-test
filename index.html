@@ -3,84 +3,76 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Settings · Kite</title>
-    <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="app.js"></script>
+    <title>ClearFlow Gutters · Gutter cleaning &amp; repairs</title>
+    <link rel="stylesheet" href="landing.css" />
   </head>
   <body>
     <header class="bar">
-      <a class="back" href="#" aria-label="Back to notes">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
-        Notes
-      </a>
-      <h1>Settings</h1>
+      <span class="brand">ClearFlow Gutters</span>
+      <a class="phone" href="tel:+15550123456">(555) 012-3456</a>
     </header>
 
     <main>
-      <section class="profile" aria-label="Account">
-        <div class="avatar" aria-hidden="true">AM</div>
-        <div>
-          <p class="name">Alex Morgan</p>
-          <p class="detail">alex@kite.app · Pro plan</p>
+      <section class="hero">
+        <h1>Clear gutters, dry home.</h1>
+        <p>
+          We clear leaves, moss and blockages so rainwater flows away from your roof and
+          walls — not into them. Fully insured, free quotes, no mess left behind.
+        </p>
+        <div class="actions">
+          <a class="button" href="#quote">Get a free quote</a>
+          <a class="quiet" href="tel:+15550123456">Call (555) 012-3456</a>
         </div>
       </section>
 
-      <section aria-labelledby="notifications">
-        <h2 id="notifications">Notifications</h2>
-        <ul class="group">
+      <section aria-labelledby="services">
+        <h2 id="services">What we do</h2>
+        <ul class="cards">
           <li>
-            <label class="row">
-              <span>
-                <span class="label">Push notifications</span>
-                <span class="hint">Reminders and shared-note activity</span>
-              </span>
-              <input type="checkbox" role="switch" data-setting="pushNotifications" />
-            </label>
+            <h3>Gutter cleaning</h3>
+            <p>Full clear-out of leaves, silt and blockages, then flushed and flow-checked.</p>
           </li>
           <li>
-            <label class="row">
-              <span class="label">Email digest</span>
-              <input type="checkbox" role="switch" data-setting="emailDigest" />
-            </label>
+            <h3>Repairs</h3>
+            <p>Leaks re-sealed, sagging brackets refixed, downpipes cleared and realigned.</p>
           </li>
           <li>
-            <label class="row">
-              <span class="label">Weekly summary</span>
-              <input type="checkbox" role="switch" data-setting="weeklySummary" />
-            </label>
+            <h3>Annual plan</h3>
+            <p>Two cleans a year, booked around you, with a reminder before each visit.</p>
           </li>
         </ul>
       </section>
 
-      <section aria-labelledby="editor">
-        <h2 id="editor">Editor</h2>
-        <ul class="group">
-          <li>
-            <label class="row">
-              <span class="label">Spell check</span>
-              <input type="checkbox" role="switch" data-setting="spellCheck" />
-            </label>
-          </li>
-          <li>
-            <label class="row">
-              <span>
-                <span class="label">Auto-save</span>
-                <span class="hint">Save notes as you type</span>
-              </span>
-              <input type="checkbox" role="switch" data-setting="autoSave" />
-            </label>
-          </li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="about">
-        <h2 id="about">About</h2>
-        <ul class="group">
-          <li class="row"><span class="label">Version</span><span class="value">2.4.0</span></li>
-          <li><a class="row link" href="#">Privacy policy<span class="chevron" aria-hidden="true">›</span></a></li>
-          <li><a class="row link" href="#">Help &amp; feedback<span class="chevron" aria-hidden="true">›</span></a></li>
-        </ul>
+      <section id="quote" aria-labelledby="quote-heading">
+        <h2 id="quote-heading">Get a free quote</h2>
+        <form id="quote-form">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" required autocomplete="name" />
+          <label for="contact">Phone or email</label>
+          <input id="contact" name="contact" type="text" required />
+          <label for="job">What needs doing?</label>
+          <textarea id="job" name="job" rows="3" placeholder="e.g. two-storey house, back gutters overflowing"></textarea>
+          <button type="submit">Request my free quote</button>
+          <p class="status" role="status" hidden>Thanks — we'll get back to you within one working day.</p>
+        </form>
       </section>
     </main>
+
+    <footer>
+      <p>ClearFlow Gutters · Mon–Sat, 8am–6pm</p>
+      <p><a href="tel:+15550123456">(555) 012-3456</a> · <a href="mailto:hello@clearflow.example">hello@clearflow.example</a></p>
+    </footer>
+
+    <script type="module">
+      // No backend yet: acknowledge the request in the page. Point this form at
+      // your booking system or email service when you have one.
+      const form = document.getElementById("quote-form");
+      const status = form.querySelector(".status");
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        status.hidden = false;
+        form.querySelector("button").disabled = true;
+      });
+    </script>
   </body>
 </html>
