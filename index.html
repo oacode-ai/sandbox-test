@@ -3,84 +3,83 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Settings · Kite</title>
+    <title>ClearFlow Gutter Cleaning</title>
     <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="app.js"></script>
+    <script type="module" src="landing.js"></script>
   </head>
   <body>
     <header class="bar">
-      <a class="back" href="#" aria-label="Back to notes">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
-        Notes
-      </a>
-      <h1>Settings</h1>
+      <p class="brand">ClearFlow</p>
+      <a class="call" href="tel:+15550100200">(555) 010-0200</a>
     </header>
 
     <main>
-      <section class="profile" aria-label="Account">
-        <div class="avatar" aria-hidden="true">AM</div>
-        <div>
-          <p class="name">Alex Morgan</p>
-          <p class="detail">alex@kite.app · Pro plan</p>
+      <section class="hero">
+        <h1>Clean gutters, dry home.</h1>
+        <p>
+          We clear leaves, moss and blockages from your gutters and downpipes —
+          usually within a week, always with a photo report.
+        </p>
+        <p class="price">From $99 per house · free quote in 5 minutes</p>
+        <div class="actions">
+          <a class="button" href="#quote">Get a free quote</a>
+          <a class="button ghost" href="tel:+15550100200">Call us</a>
         </div>
       </section>
 
-      <section aria-labelledby="notifications">
-        <h2 id="notifications">Notifications</h2>
+      <section aria-labelledby="services">
+        <h2 id="services">What we do</h2>
         <ul class="group">
-          <li>
-            <label class="row">
-              <span>
-                <span class="label">Push notifications</span>
-                <span class="hint">Reminders and shared-note activity</span>
-              </span>
-              <input type="checkbox" role="switch" data-setting="pushNotifications" />
-            </label>
+          <li class="row">
+            <span>
+              <span class="label">Full clear</span>
+              <span class="hint">Leaves, moss and debris out of every gutter</span>
+            </span>
+            <span class="value">from $99</span>
           </li>
-          <li>
-            <label class="row">
-              <span class="label">Email digest</span>
-              <input type="checkbox" role="switch" data-setting="emailDigest" />
-            </label>
+          <li class="row">
+            <span>
+              <span class="label">Downpipe flush</span>
+              <span class="hint">Blockages flushed and flow tested</span>
+            </span>
+            <span class="value">+$25</span>
           </li>
-          <li>
-            <label class="row">
-              <span class="label">Weekly summary</span>
-              <input type="checkbox" role="switch" data-setting="weeklySummary" />
-            </label>
+          <li class="row">
+            <span>
+              <span class="label">Photo report</span>
+              <span class="hint">Before and after shots of every run</span>
+            </span>
+            <span class="value">included</span>
           </li>
         </ul>
       </section>
 
-      <section aria-labelledby="editor">
-        <h2 id="editor">Editor</h2>
-        <ul class="group">
-          <li>
-            <label class="row">
-              <span class="label">Spell check</span>
-              <input type="checkbox" role="switch" data-setting="spellCheck" />
-            </label>
-          </li>
-          <li>
-            <label class="row">
-              <span>
-                <span class="label">Auto-save</span>
-                <span class="hint">Save notes as you type</span>
-              </span>
-              <input type="checkbox" role="switch" data-setting="autoSave" />
-            </label>
-          </li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="about">
-        <h2 id="about">About</h2>
-        <ul class="group">
-          <li class="row"><span class="label">Version</span><span class="value">2.4.0</span></li>
-          <li><a class="row link" href="#">Privacy policy<span class="chevron" aria-hidden="true">›</span></a></li>
-          <li><a class="row link" href="#">Help &amp; feedback<span class="chevron" aria-hidden="true">›</span></a></li>
-        </ul>
+      <section aria-labelledby="quote">
+        <h2 id="quote">Get a quote</h2>
+        <form class="group" id="quote-form">
+          <label class="row">
+            <span class="label">Your name</span>
+            <input type="text" name="name" autocomplete="name" required />
+          </label>
+          <label class="row">
+            <span class="label">Phone or email</span>
+            <input type="text" name="contact" required />
+          </label>
+          <label class="row">
+            <span>
+              <span class="label">Anything we should know?</span>
+              <span class="hint">Optional</span>
+            </span>
+            <input type="text" name="notes" />
+          </label>
+          <button class="row submit" type="submit">Send — we'll call back today</button>
+        </form>
+        <p class="done" tabindex="-1" hidden>Thanks! We'll get back to you today.</p>
       </section>
     </main>
+
+    <footer>
+      <p>Fully insured · Mon–Sat 8am–6pm · Springfield and nearby</p>
+    </footer>
   </body>
 </html>

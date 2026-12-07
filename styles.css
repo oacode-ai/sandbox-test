@@ -10,6 +10,19 @@
   --knob: #ffffff;
 }
 
+/* CSS alone follows the system theme, so the first paint is already right. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0e0e11;
+    --card: #1c1c20;
+    --text: #f2f2f7;
+    --muted: #98989f;
+    --separator: #2c2c30;
+    --accent: #818cf8;
+    --switch-off: #2a2a2e;
+  }
+}
+
 * {
   box-sizing: border-box;
 }
@@ -184,4 +197,122 @@ input[role="switch"]:checked::after {
 input[role="switch"]:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+/* Landing page */
+.brand {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.call {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.hero {
+  padding: 40px 0 8px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.hero p {
+  margin: 14px 0 0;
+  font-size: 17px;
+}
+
+.price {
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--knob);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button.ghost {
+  background: var(--card);
+  color: var(--accent);
+}
+
+.button:focus-visible,
+.call:focus-visible,
+.submit:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+form .row input {
+  flex: none;
+  width: 180px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--separator);
+  border-radius: 10px;
+  background: var(--page);
+  color: var(--text);
+  font: inherit;
+}
+
+form .row input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.submit {
+  width: 100%;
+  border: none;
+  border-radius: 0;
+  background: var(--accent);
+  color: var(--knob);
+  font: inherit;
+  font-weight: 600;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.done {
+  margin: 16px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--card);
+}
+
+footer {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+footer p {
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  form .row input {
+    width: 100%;
+  }
 }

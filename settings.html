@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Settings · Kite</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <a class="back" href="./" aria-label="Back to home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        Home
+      </a>
+      <h1>Settings</h1>
+    </header>
+
+    <main>
+      <section class="profile" aria-label="Account">
+        <div class="avatar" aria-hidden="true">AM</div>
+        <div>
+          <p class="name">Alex Morgan</p>
+          <p class="detail">alex@kite.app · Pro plan</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="notifications">
+        <h2 id="notifications">Notifications</h2>
+        <ul class="group">
+          <li>
+            <label class="row">
+              <span>
+                <span class="label">Push notifications</span>
+                <span class="hint">Reminders and shared-note activity</span>
+              </span>
+              <input type="checkbox" role="switch" data-setting="pushNotifications" />
+            </label>
+          </li>
+          <li>
+            <label class="row">
+              <span class="label">Email digest</span>
+              <input type="checkbox" role="switch" data-setting="emailDigest" />
+            </label>
+          </li>
+          <li>
+            <label class="row">
+              <span class="label">Weekly summary</span>
+              <input type="checkbox" role="switch" data-setting="weeklySummary" />
+            </label>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="editor">
+        <h2 id="editor">Editor</h2>
+        <ul class="group">
+          <li>
+            <label class="row">
+              <span class="label">Spell check</span>
+              <input type="checkbox" role="switch" data-setting="spellCheck" />
+            </label>
+          </li>
+          <li>
+            <label class="row">
+              <span>
+                <span class="label">Auto-save</span>
+                <span class="hint">Save notes as you type</span>
+              </span>
+              <input type="checkbox" role="switch" data-setting="autoSave" />
+            </label>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="about">
+        <h2 id="about">About</h2>
+        <ul class="group">
+          <li class="row"><span class="label">Version</span><span class="value">2.4.0</span></li>
+          <li><a class="row link" href="#">Privacy policy<span class="chevron" aria-hidden="true">›</span></a></li>
+          <li><a class="row link" href="#">Help &amp; feedback<span class="chevron" aria-hidden="true">›</span></a></li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
