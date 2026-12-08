@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ClearFlow Gutters — Clean Gutters, Happy Home</title>
+    <style>
+      :root {
+        --bg: #f6f8fa;
+        --ink: #1c2733;
+        --muted: #5b6b7b;
+        --accent: #1a7f5c;
+        --accent-ink: #ffffff;
+        --card: #ffffff;
+        --line: #dde4ea;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #141a21;
+          --ink: #e8edf2;
+          --muted: #9aa7b4;
+          --accent: #2fae83;
+          --accent-ink: #0d1a14;
+          --card: #1d252e;
+          --line: #2c3641;
+        }
+      }
+      * { box-sizing: border-box; margin: 0; }
+      body {
+        font-family: system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.5;
+      }
+      main { max-width: 640px; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+      h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.15; }
+      .tagline { color: var(--muted); margin-top: 0.75rem; font-size: 1.1rem; }
+      .cta {
+        display: inline-block;
+        margin-top: 1.5rem;
+        padding: 0.8rem 1.6rem;
+        border-radius: 999px;
+        background: var(--accent);
+        color: var(--accent-ink);
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .cta:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      ul { margin-top: 2rem; padding: 0; list-style: none; }
+      li {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 0.9rem 1.1rem;
+        margin-top: 0.6rem;
+      }
+      strong { display: block; }
+      li span { color: var(--muted); font-size: 0.95rem; }
+      footer { margin-top: 2.5rem; color: var(--muted); font-size: 0.9rem; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>ClearFlow Gutters</h1>
+      <p class="tagline">Professional gutter cleaning that keeps rainwater where it belongs — away from your home.</p>
+      <a class="cta" href="tel:+15550142">Get a free quote</a>
+
+      <ul aria-label="What we offer">
+        <li><strong>Full gutter cleaning</strong><span>Debris flushed, downspouts cleared, flow tested.</span></li>
+        <li><strong>Fast &amp; insured</strong><span>Most homes done in under two hours.</span></li>
+        <li><strong>Seasonal plans</strong><span>Spring and fall cleanings, booked automatically.</span></li>
+      </ul>
+
+      <footer>Call (555) 014-2100 · Mon–Sat, 8am–6pm · Fully insured</footer>
+    </main>
+  </body>
+</html>
