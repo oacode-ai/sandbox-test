@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ClearFlow Gutters · Cleaning You Can Trust</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .landing main { max-width: 720px; }
+      .hero { padding: 48px 0 8px; text-align: center; }
+      .hero h1 { margin: 0 0 12px; font-size: 34px; line-height: 1.15; font-weight: 700; }
+      .hero p { margin: 0 auto 24px; max-width: 480px; color: var(--muted); font-size: 18px; }
+      .cta {
+        display: inline-block; padding: 14px 28px; border: none; border-radius: 999px;
+        background: var(--accent); color: #fff; font-size: 17px; font-weight: 600;
+        text-decoration: none; cursor: pointer;
+      }
+      .cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+      .points { display: grid; gap: 12px; margin: 32px 0 0; padding: 0; list-style: none; }
+      .points li {
+        padding: 14px 16px; border-radius: 14px; background: var(--card);
+        display: flex; gap: 12px; align-items: baseline;
+      }
+      .points strong { flex: none; }
+      .contact { margin-top: 40px; padding: 20px; border-radius: 14px; background: var(--card); }
+      .contact h2 { margin: 0 0 12px; color: var(--text); font-size: 20px; text-transform: none; letter-spacing: 0; }
+      .contact label { display: block; margin: 12px 0 4px; font-size: 15px; }
+      .contact input, .contact tel {
+        width: 100%; padding: 10px 12px; border: 1px solid var(--separator);
+        border-radius: 10px; background: var(--page); color: var(--text); font: inherit;
+      }
+      .contact input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+      .fine { margin-top: 24px; text-align: center; color: var(--muted); font-size: 14px; }
+    </style>
+  </head>
+  <body class="landing">
+    <main>
+      <section class="hero">
+        <h1>Clear, free-flowing gutters — without the climb.</h1>
+        <p>ClearFlow clears leaves, moss and blockages from your gutters and downpipes, so rain water goes where it should.</p>
+        <a class="cta" href="#book">Get a free quote</a>
+      </section>
+
+      <ul class="points">
+        <li><strong>🧹</strong> Full clean of gutters, downpipes and outlets</li>
+        <li><strong>📸</strong> Before-and-after photos with every job</li>
+        <li><strong>🛠️</strong> Minor repairs and resealing while we're up there</li>
+        <li><strong>🏡</strong> Fully insured, local and family-run</li>
+      </ul>
+
+      <section class="contact" id="book" aria-labelledby="book-h">
+        <h2 id="book-h">Book a visit</h2>
+        <form aria-label="Request a quote">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required />
+          <label for="phone">Phone number</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" required />
+          <label for="address">Property address</label>
+          <input id="address" name="address" type="text" autocomplete="street-address" required />
+          <p><button class="cta" type="submit">Request my free quote</button></p>
+        </form>
+      </section>
+
+      <p class="fine">ClearFlow Gutters · (555) 010-2244 · hello@clearflow.example</p>
+    </main>
+    <script type="module">
+      document.querySelector("form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        e.target.replaceWith(Object.assign(document.createElement("p"), {
+          textContent: "Thanks! We'll call you within one working day to arrange your free quote."
+        }));
+      });
+    </script>
+  </body>
+</html>
