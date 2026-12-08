@@ -6,6 +6,13 @@
       "runtimeExecutable": "python3",
       "runtimeArgs": ["-m", "http.server", "8000"],
       "port": 8000
+    },
+    {
+      "name": "Gutters landing page",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8001"],
+      "cwd": "landing",
+      "port": 8001
     }
   ]
 }
